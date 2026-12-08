@@ -1,0 +1,70 @@
+---
+const modules = [
+  { id: 'drive', title: 'DRIVE', description: 'Collective files & living archive', mark: '↳', status: 'PLANNED' },
+  { id: 'nodes', title: 'NODES', description: 'Physical servers & topology', mark: '⌘', status: 'PLANNED' },
+  { id: 'members', title: 'MEMBERS', description: 'Accounts, roles & access', mark: '◉', status: 'PLANNED' },
+  { id: 'services', title: 'SERVICES', description: 'Self-hosted applications', mark: '▦', status: 'PLANNED' },
+  { id: 'lab', title: 'LAB', description: 'Collective tools & experiments', mark: '✳', status: 'PLANNED' },
+  { id: 'system', title: 'SYSTEM', description: 'Storage health & backups', mark: '▤', status: 'PLANNED' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head><style>@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');</style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111310" />
+    <meta name="description" content="BLIVET NETWORK — a self-hosted toolkit for collective digital autonomy." />
+    <title>BLIVET_NETWORK / CONSOLE</title>
+    <style>
+      :root { font-family: 'Roboto Mono', monospace; color: #e6e9df; background: #111310; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; }
+      a { color: inherit; }
+      .layout { max-width: 1440px; margin: auto; padding: 28px clamp(18px, 4vw, 64px) 48px; }
+      .topbar, .meta, .footer { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+      .topbar { border-bottom: 1px solid #44483e; padding-bottom: 20px; }
+      .brand { color: #baff36; font-size: clamp(24px, 4vw, 43px); letter-spacing: -.075em; font-weight: 900; }
+      .tag { border: 1px solid #555b4b; padding: 8px 10px; font-size: 11px; }
+      .intro { padding: clamp(30px, 8vw, 90px) 0 42px; }
+      h1 { font-size: clamp(32px, 6vw, 76px); line-height: 1.06; letter-spacing: -.075em; max-width: 800px; margin: 0 0 23px; font-weight: 600; }
+      .accent { color: #baff36; }
+      p { max-width: 650px; line-height: 1.6; color: #b8bdaf; }
+      .meta { border-top: 1px solid #44483e; border-bottom: 1px solid #44483e; padding: 14px 0; font-size: 11px; color: #b8bdaf; }
+      .dot { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: #777b70; margin-right: 7px; }
+      .modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; border: 1px solid #44483e; background: #44483e; margin: 24px 0 32px; }
+      .module { background: #111310; min-height: 205px; padding: 23px; display: flex; flex-direction: column; justify-content: space-between; }
+      .module-top, .module-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      .mark { font-size: 39px; color: #baff36; }
+      .status { font-size: 10px; color: #a7ad9e; }
+      h2 { color: #baff36; margin: 0 0 8px; font-size: 24px; }
+      .module p { font-size: 12px; margin: 0; }
+      .footer { padding-top: 18px; border-top: 1px solid #44483e; font-size: 11px; color: #a7ad9e; }
+      .notice { padding: 14px 16px; border: 1px solid #747d64; font-size: 12px; line-height: 1.7; }
+      @media (max-width: 850px) { .modules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 530px) { .modules { grid-template-columns: 1fr; } .module { min-height: 150px; } }
+    </style>
+  </head>
+  <body>
+    <main class="layout">
+      <header class="topbar"><div class="brand">BLIVET_NETWORK<span aria-hidden="true">_</span></div><div class="tag">CONSOLE / 001</div></header>
+      <section class="intro">
+        <h1>COLLECTIVE<br /><span class="accent">DIGITAL AUTONOMY.</span></h1>
+        <p>Shared archives, physical nodes, and self-hosted tools. A modular infrastructure built by and for independent collectives.</p>
+      </section>
+      <section aria-label="Network overview">
+        <div class="meta"><span><span class="dot"></span>NO LIVE NODES CONNECTED</span><span>ENVIRONMENT: LOCAL DEMO</span><span>VERSION 0.1.0</span></div>
+        <div class="modules">
+          {modules.map((module) => (
+            <article class="module">
+              <div class="module-top"><span class="mark" aria-hidden="true">{module.mark}</span><span class="status">{module.status}</span></div>
+              <div class="module-bottom"><div><h2>{module.title}</h2><p>{module.description}</p></div><span aria-hidden="true">↗</span></div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <div class="notice"><strong class="accent">SYSTEM NOTE /</strong> This is a visual prototype. No servers, drives, users or files are connected yet. Operational modules will be enabled only after authentication and security checks.</div>
+      <footer class="footer"><span>BLIVET NETWORK © COLLECTIVE INFRASTRUCTURE</span><span>SELF-HOSTED / OPEN INFRASTRUCTURE / EXPERIMENTAL</span></footer>
+    </main>
+  </body>
+</html>
